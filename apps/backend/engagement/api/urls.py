@@ -1,0 +1,51 @@
+from django.urls import path
+
+from .views import (
+    CareReminderStopView,
+    CareReminderView,
+    ConsoleReviewModerationView,
+    ConsoleUGCQueueView,
+    ConsoleVOCQueueView,
+    ExperienceView,
+    FeedbackView,
+    ProductQuestionView,
+    ProductReviewView,
+    ProductVisualOptionsView,
+    QuestionAnswerView,
+    ReviewAppealView,
+    ReviewReportView,
+    ReviewResponseView,
+    ReviewVoteView,
+    SavedLookView,
+    VisualMatchView,
+    VisualSessionDetailView,
+    VisualSessionView,
+)
+
+urlpatterns = [
+    path("engagement/products/<slug:product_slug>/reviews/", ProductReviewView.as_view()),
+    path("engagement/reviews/<uuid:review_id>/vote/", ReviewVoteView.as_view()),
+    path("engagement/reviews/<uuid:review_id>/report/", ReviewReportView.as_view()),
+    path("engagement/reviews/<uuid:review_id>/appeal/", ReviewAppealView.as_view()),
+    path("engagement/reviews/<uuid:review_id>/responses/", ReviewResponseView.as_view()),
+    path("engagement/products/<slug:product_slug>/questions/", ProductQuestionView.as_view()),
+    path(
+        "engagement/products/<slug:product_slug>/visual-options/",
+        ProductVisualOptionsView.as_view(),
+    ),
+    path("engagement/questions/<uuid:question_id>/answers/", QuestionAnswerView.as_view()),
+    path("engagement/visual/sessions/", VisualSessionView.as_view()),
+    path("engagement/visual/sessions/<uuid:session_id>/", VisualSessionDetailView.as_view()),
+    path("engagement/visual/sessions/<uuid:session_id>/matches/", VisualMatchView.as_view()),
+    path("engagement/visual/sessions/<uuid:session_id>/saved-looks/", SavedLookView.as_view()),
+    path("engagement/care/reminders/", CareReminderView.as_view()),
+    path("engagement/care/reminders/<uuid:reminder_id>/stop/", CareReminderStopView.as_view()),
+    path("engagement/care/experiences/", ExperienceView.as_view()),
+    path("engagement/feedback/", FeedbackView.as_view()),
+    path("engagement/console/ugc/", ConsoleUGCQueueView.as_view()),
+    path(
+        "engagement/console/ugc/<uuid:review_id>/moderate/",
+        ConsoleReviewModerationView.as_view(),
+    ),
+    path("engagement/console/voc/", ConsoleVOCQueueView.as_view()),
+]

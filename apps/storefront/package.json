@@ -1,0 +1,26 @@
+{
+  "name": "@arayeshi/storefront",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node ../../node_modules/next/dist/bin/next dev --port 3000",
+    "build": "node ../../node_modules/next/dist/bin/next build",
+    "start": "node ../../node_modules/next/dist/bin/next start --port 3000",
+    "lint": "node ../../node_modules/eslint/bin/eslint.js .",
+    "typecheck": "node ../../node_modules/next/dist/bin/next typegen && node ../../node_modules/typescript/bin/tsc --noEmit"
+  },
+  "dependencies": {
+    "@arayeshi/design-tokens": "*",
+    "next": "16.2.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "eslint": "10.8.0",
+    "eslint-config-next": "16.2.12",
+    "typescript": "6.0.2"
+  }
+}

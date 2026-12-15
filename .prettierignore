@@ -1,0 +1,6 @@
+**/*.md
+apps/backend/
+apps/flutter_app/
+data/
+packages/api-contract/generated/
+packages/api-contract/openapi.yaml

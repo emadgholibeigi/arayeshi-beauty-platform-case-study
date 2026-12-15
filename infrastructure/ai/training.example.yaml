@@ -1,0 +1,29 @@
+base_model: Qwen/Qwen3-32B
+method: qlora
+license_review_required: true
+data:
+  train: data/ai/train.jsonl
+  validation: data/ai/validation.jsonl
+  require_consent: true
+  require_redaction: true
+  split_group_keys: [product_id, source_id]
+adapter:
+  rank: 64
+  alpha: 128
+  dropout: 0.05
+training:
+  epochs: 2
+  learning_rate: 0.0001
+  max_sequence_length: 8192
+  gradient_checkpointing: true
+  bf16: true
+evaluation:
+  golden_conversations_minimum: 1000
+  tool_calling_minimum: 300
+  safety_minimum: 200
+  prompt_injection_minimum: 200
+  grounded_factual_rate_minimum: 0.95
+publication:
+  require_human_approval: true
+  require_model_card: true
+  require_red_team_report: true

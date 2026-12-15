@@ -1,0 +1,55 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+apps/backend/db.sqlite3
+apps/backend/media/
+apps/backend/staticfiles/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+apps/flutter_app/build/
+apps/flutter_app/android/.gradle/
+apps/flutter_app/ios/Pods/
+apps/flutter_app/ios/.symlinks/
+apps/flutter_app/windows/flutter/ephemeral/
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Infrastructure/runtime
+.local-ai/
+.terraform/
+*.tfstate
+*.tfstate.*
+coverage/
+tmp/
+/data/

@@ -1,0 +1,17 @@
+{
+  "name": "@arayeshi/api-contract",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node node_modules/@redocly/cli/bin/cli.js lint openapi.yaml",
+    "generate:ts": "node node_modules/openapi-typescript/bin/cli.js openapi.yaml -o generated/types.ts",
+    "generate:dart": "java -jar ../../node_modules/@openapitools/openapi-generator-cli/versions/7.24.0.jar generate -i openapi.yaml -g dart-dio -o generated/dart --additional-properties=pubName=arayeshi_api,pubVersion=0.0.0,useEnumExtension=true",
+    "generate": "npm run lint && npm run generate:ts && npm run generate:dart"
+  },
+  "devDependencies": {
+    "@openapitools/openapi-generator-cli": "2.40.1",
+    "@redocly/cli": "2.46.0",
+    "openapi-typescript": "7.13.0"
+  }
+}

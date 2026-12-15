@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arayeshi-backend"
+version = "0.0.0"
+description = "Django control plane and API for the Arayeshi platform"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "Django==5.2.16",
+  "djangorestframework==3.17.1",
+  "drf-spectacular>=0.29,<1",
+  "django-cors-headers>=4.7,<5",
+  "dj-database-url>=2.3,<4",
+  "psycopg[binary]>=3.2,<4",
+  "celery>=5.5,<6",
+  "redis>=6,<8",
+  "gunicorn>=23,<24",
+  "uvicorn[standard]>=0.35,<1",
+  "cryptography==50.0.0",
+  "phonenumbers==9.0.36",
+  "pyotp==2.10.0",
+  "defusedxml==0.7.1",
+  "opensearch-py==3.2.0",
+  "Pillow==12.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "Babel==2.18.0",
+  "django-stubs>=5.2,<6",
+  "mypy>=1.17,<2",
+  "types-defusedxml>=0.7,<1",
+  "pytest>=8.4,<10",
+  "pytest-django>=4.11,<5",
+  "pytest-cov>=6.2,<8",
+  "pip-audit==2.10.1",
+  "bandit==1.9.4",
+  "pycountry==26.2.16",
+  "ruff>=0.12,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["config*", "core*", "iam*", "notifications*", "uploads*", "catalog*", "discovery*", "marketplace*", "commerce*", "operations*", "engagement*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py", "*_test.py", "tests.py"]
+addopts = "-q --strict-markers --disable-warnings"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+ignore = ["DJ001", "DJ008"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main"]
+strict = true
+exclude = ["migrations"]
+disable_error_code = ["var-annotated"]
+
+[[tool.mypy.overrides]]
+module = ["rest_framework.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["iam.tests", "iam.test_phase_one", "core.tests", "catalog.tests", "discovery.tests", "marketplace.test_phase_four", "operations.test_phase_six", "operations.test_phase_seven", "operations.test_phase_eight", "operations.test_phase_nine", "operations.test_phase_ten", "engagement.tests"]
+ignore_errors = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"

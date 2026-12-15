@@ -1,0 +1,32 @@
+{
+  "name": "arayeshi-platform",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "workspaces": [
+    "apps/storefront",
+    "apps/console",
+    "packages/api-contract",
+    "packages/design-tokens"
+  ],
+  "scripts": {
+    "dev:storefront": "npm run dev --workspace=@arayeshi/storefront",
+    "dev:console": "npm run dev --workspace=@arayeshi/console",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format:check": "node node_modules/prettier/bin/prettier.cjs --check .",
+    "contract:generate": "npm run generate --workspace=@arayeshi/api-contract"
+  },
+  "devDependencies": {
+    "prettier": "3.9.6"
+  },
+  "overrides": {
+    "js-yaml": "4.3.1",
+    "postcss": "8.5.25",
+    "sharp": "0.35.3"
+  }
+}
