@@ -1,3 +1,3 @@
-# Screenshot notes
+# Concept visual
 
-These two PNG files are local browser captures of public-facing frontend pages from the workspace build. The backend/API was not connected during capture. No production account, customer information, environment configuration, or credentials were used.
+`arayeshi-concept.png` is an AI-generated portfolio illustration. It uses fictional products and an illustrative interface, not a capture of the actual application. The original interface screenshots have been removed from the current repository.

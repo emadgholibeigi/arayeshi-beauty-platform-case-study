@@ -4,17 +4,11 @@ A Persian-first beauty and personal-care product discovery platform focused on t
 
 This repository contains the application source for portfolio review. It is not a production deployment.
 
-## Interface previews
+## Concept visual
 
-### Ongoing care and support
+![AI-generated Arayeshi concept illustration with desktop and mobile product-discovery interfaces](screenshots/arayeshi-concept.png)
 
-![Care and support page preview](screenshots/continuous-care-desktop.png)
-
-### Data provenance
-
-![Data provenance page preview](screenshots/data-provenance-desktop.png)
-
-These are local browser captures of the frontend. No production API, account, or live service was used, and the images contain no customer or account data.
+An AI-generated concept illustration created for this portfolio. The products and interface are illustrative; this image is not a screenshot of the actual application.
 
 ## What is included
 
